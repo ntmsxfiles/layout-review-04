@@ -3,6 +3,7 @@ import { openProject, viewer } from './case-viewer.js';
 
 const select = (s) => document.querySelector(s);
 let cards = [];
+let projectsLoaded = false;
 let activeProject = null;
 let leadProject = null;
 const heroLink = select('.hero-project');
@@ -13,9 +14,16 @@ function syncCase(opener) {
   if (project) {
     if (viewer.open && activeProject?.id === project.id) return;
     activeProject = project;
+    projectStatus.hidden = true;
     openProject(project, opener || select('#projects a[href="' + projectHash(project.id) + '"]'));
-  } else if (viewer.open) {
-    viewer.close('navigation');
+    return;
+  }
+  if (viewer.open) viewer.close('navigation');
+  if (projectsLoaded && location.hash.startsWith('#project/')) {
+    history.replaceState(null, '', '#projects');
+    projectStatus.hidden = false;
+    projectStatus.textContent = 'Этот проект сейчас недоступен.';
+    select('#projects').scrollIntoView();
   }
 }
 window.addEventListener('hashchange', () => syncCase());
@@ -68,7 +76,9 @@ async function loadProjects() {
     const response = await fetch('./projects.json', { signal: AbortSignal.timeout(15000) });
     if (!response.ok) throw Error();
     const projects = await response.json();
+    if (!Array.isArray(projects)) throw Error();
     cards = projects;
+    projectsLoaded = true;
     renderProjects(cards);
     const featured = cards[0];
     if (featured) {
@@ -78,14 +88,7 @@ async function loadProjects() {
     }
     projectStatus.hidden = cards.length > 0;
     projectStatus.textContent = cards.length ? '' : 'Опубликованных объектов пока нет.';
-    if (location.hash.startsWith('#project/') && !cards.some(item => projectHash(item.id) === location.hash)) {
-      history.replaceState(null, '', '#projects');
-      projectStatus.hidden = false;
-      projectStatus.textContent = 'Этот проект сейчас недоступен.';
-      select('#projects').scrollIntoView();
-    } else {
-      syncCase();
-    }
+    syncCase();
   } catch {
     projectStatus.textContent = 'Не удалось загрузить объекты.';
     retryProjects.hidden = false;
@@ -149,10 +152,9 @@ menuToggle.onclick = () => {
 mainNav.addEventListener('click', (event) => {
   if (event.target.closest('a')) closeMenu();
 });
-mainNav.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape') {
-    closeMenu();
-    menuToggle.focus();
-  }
+select('.header').addEventListener('keydown', event => {
+  if (event.key !== 'Escape' || menuToggle.getAttribute('aria-expanded') !== 'true') return;
+  closeMenu();
+  menuToggle.focus();
 });
 matchMedia('(min-width: 761px)').addEventListener('change', closeMenu);
