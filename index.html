@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173cc4">
+  <meta name="description" content="ДОК-17 — производство мебели и комплексное оснащение объектов для застройщиков и генеральных подрядчиков.">
+  <title>ДОК-17 — комплексное оснащение объектов</title>
+  <link rel="stylesheet" href="./fonts/onest.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="./case-viewer.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+  <header class="wrap header">
+    <a class="logo" href="#" aria-label="ДОК-17, на главную"><img src="assets/dok17-logo-600.png" width="600" height="201" alt="ДОК17"></a>
+    <span class="brand-description">Производство мебели.<br>Комплексное оснащение.</span>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Меню <span aria-hidden="true">+</span></button>
+    <nav id="main-nav" aria-label="Основная навигация"><a href="#projects">Проекты</a><a href="#process">Что мы делаем</a><a href="#contact">Контакты</a></nav>
+    <a class="header-cta" href="#contact">Обсудить объект <span aria-hidden="true">↓</span></a>
+  </header>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-opening">
+        <div class="hero-heading"><p class="eyebrow">Для застройщиков <br>и генеральных подрядчиков</p><h1 id="hero-title">Оснащение объектов.<br><span>От проекта до открытия.</span></h1></div>
+        <div class="hero-media"><img src="assets/learning-commons-1536.webp" srcset="assets/learning-commons-768.webp 768w, assets/learning-commons-1536.webp 1536w" sizes="(max-width: 760px) 100vw, 92vw" alt="Концепция современного учебного пространства с мебелью из светлого дерева и синими стульями" fetchpriority="high"><a class="hero-project" href="#contact"><span>Обсудить объект</span><span class="arrow" aria-hidden="true">↓</span></a><span class="image-caption">Учебное пространство / Концепция</span></div>
+      </div>
+      <div class="hero-bottom"><p>Проектируем, производим мебель и комплектуем общественные здания. От спецификации оборудования до монтажа и ввода в эксплуатацию.</p><a class="text-link" href="#process">Весь состав работ <span aria-hidden="true">↓</span></a></div>
+    </section>
+    <section class="about wrap" aria-labelledby="about-title"><div><p class="eyebrow">ДОК-17</p><h2 id="about-title">Собственное производство.<br>Опыт комплексных проектов.</h2></div><div class="facts"><div><strong>95<span> лет</span></strong><p>производства мебели</p></div><div><strong>15<span> лет</span></strong><p>оснащения объектов</p></div></div></section>
+    <section id="projects" class="projects wrap" aria-labelledby="projects-title"><div class="section-heading"><div><p class="eyebrow">Объекты</p><h2 id="projects-title">Как выглядит результат</h2></div><p>Мебель и оборудование в готовом пространстве. Задача, объём работ и детали реализации.</p></div>
+      <p id="project-status" role="status" hidden>Загрузка объектов…</p>
+      <button type="button" class="project-button" id="projects-retry" hidden>Повторить загрузку</button>
+      <noscript>Для просмотра галереи включите JavaScript.</noscript>
+    </section>
+    <section id="process" class="process" aria-labelledby="process-title"><div class="wrap process-layout"><div class="process-intro"><p class="eyebrow">Состав работ</p><h2 id="process-title">Проектирование,<br>поставка и монтаж.</h2><p>Подключаемся на этапе проектирования или работаем по готовой документации.</p><a class="button button-light" href="#contact">Обсудить задачу <span aria-hidden="true">↓</span></a></div><div class="steps"><article class="step"><h3>Проектирование</h3><p>Разрабатываем раздел ТХ, подбираем оборудование и готовим спецификации. Участвуем в прохождении экспертизы.</p></article><article class="step"><h3>Производство и комплектация</h3><p>Изготавливаем мебель, в том числе по индивидуальным размерам. Закупаем оборудование для всех помещений объекта.</p></article><article class="step"><h3>Поставка и монтаж</h3><p>Проверяем готовность коммуникаций. Организуем доставку, сборку, установку и подключение оборудования.</p></article><article class="step"><h3>Ввод в эксплуатацию</h3><p>Проводим пусконаладку, обучаем персонал и передаём исполнительную документацию. Обеспечиваем обслуживание.</p></article></div></div></section>
+    <section id="contact" class="contact wrap" aria-labelledby="contact-title"><div class="contact-copy"><p class="eyebrow">Начать сотрудничество</p><h2 id="contact-title">Расскажите<br>о вашем объекте<span>.</span></h2><p>Обсудим состав оснащения, сроки и исходные данные. Если пока выбираете мебель — запросите каталог.</p><div class="contact-note"><span aria-hidden="true">↗</span><p>Можно начать с одного помещения или спецификации.</p></div></div><form id="lead" method="dialog">
+<fieldset class="lead-purpose"><legend>Цель обращения</legend>
+<label><input type="radio" name="purpose" value="project" checked>Обсудить объект</label>
+<label><input type="radio" name="purpose" value="catalog">Получить каталог</label>
+</fieldset><p id="lead-project" hidden></p><label>Ваше имя<input name="name" maxlength="100" required autocomplete="name" placeholder="Как к вам обращаться"></label><label>Телефон или электронная почта<input name="contact" maxlength="160" required placeholder="Как с вами связаться" aria-describedby="contact-error"></label><p id="contact-error" class="field-error" hidden></p><label>Комментарий <span class="muted">(по желанию)</span><textarea name="message" maxlength="2000" rows="3" placeholder="Например, тип объекта и сроки"></textarea></label><button class="button" type="submit">Отправить запрос <span aria-hidden="true">→</span></button><p class="muted">Демонстрационная форма. Введённые данные не отправляются.</p><p id="leadstatus" role="status"></p></form></section>
+  </main>
+  <footer class="wrap footer">
+    <div class="footer-brand">
+      <a class="logo" href="#" aria-label="ДОК-17, на главную"><img src="assets/dok17-logo-600.png" width="600" height="201" alt="ДОК-17"></a>
+      <p>Производство мебели.<br>Комплексное оснащение.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Навигация в подвале">
+      <a href="#projects">Проекты</a><a href="#process">Что мы делаем</a><a href="#contact">Контакты</a>
+    </nav>
+  </footer>
+
+  <script src="./app.js" type="module"></script>
+</body>
+</html>
